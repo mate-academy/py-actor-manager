@@ -1,6 +1,8 @@
 import sqlite3
 
 from app.models import Actor
+
+
 class ActorManager:
     def __init__(self, db_name: str, table_name: str) -> None:
         self.connection = sqlite3.connect(db_name)
@@ -49,4 +51,3 @@ class ActorManager:
             (pk,),
         )
         self.connection.commit()
-
