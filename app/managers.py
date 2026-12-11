@@ -10,11 +10,11 @@ class ActorManager():
         self.connection = sqlite3.connect(db_name)
         self.connection.execute(
             f"""
-            CREATE TABLE IF NOT EXISTS {self.table_name} (
-                id INTEGER PRIMARY KEY,
-                first_name TEXT NOT NULL,
-                last_name TEXT NOT NULL
-            )
+                CREATE TABLE IF NOT EXISTS {self.table_name} (
+                    id INTEGER PRIMARY KEY,
+                    first_name TEXT NOT NULL,
+                    last_name TEXT NOT NULL
+                )
             """
         )
         self.connection.commit()
@@ -22,9 +22,21 @@ class ActorManager():
     def create(self, first_name: str, last_name: str) -> None:
         self.connection.execute(
             f"""
-            INSERT INTO {self.table_name}
-            (first_name, last_name) VALUES (?, ?)
+                INSERT INTO {self.table_name}
+                (first_name, last_name) VALUES (?, ?)
             """,
             (first_name, last_name)
         )
         self.connection.commit()
+
+    def all(self) -> list[Actor]:
+        actor_list = []
+        actor_db_list = self.connection.execute(
+            f"""
+                SELECT id, first_name, last_name
+                FROM {self.table_name}
+            """
+        )
+        for actor in actor_db_list:
+            actor_list.append(Actor(*actor))
+        return actor_list
