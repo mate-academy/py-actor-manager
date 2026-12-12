@@ -23,7 +23,8 @@ class ActorManager:
     def create(self, first_name: str, last_name: str) -> None:
         cursor = self.connection.cursor()
         cursor.execute(
-            f"INSERT INTO {self.table_name} (first_name, last_name) VALUES (?, ?)",
+            f"INSERT INTO {self.table_name} (first_name, last_name) "
+            "VALUES (?, ?)",
             (first_name, last_name)
         )
         self.connection.commit()
@@ -67,3 +68,4 @@ class ActorManager:
             (pk,)
         )
         self.connection.commit()
+
