@@ -68,3 +68,4 @@ class ActorManager:
             (pk,)
         )
         self.connection.commit()
+
