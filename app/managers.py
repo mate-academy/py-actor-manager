@@ -4,7 +4,7 @@ from app.models import Actor
 
 
 class ActorManager:
-    def __init__(self, db_name: str, table_name: str):
+    def __init__(self, db_name: str, table_name: str) -> None:
         self.connection = sqlite3.connect(db_name)
         self.table_name = table_name
 
@@ -20,7 +20,7 @@ class ActorManager:
         cursor = self.connection.execute(
             f"SELECT * FROM {self.table_name}"
         )
-        return [Actor(*row) for row in cursor.fetchall()]      
+        return [Actor(*row) for row in cursor.fetchall()]
 
     def update(
         self, pk: int, new_first_name: str, new_last_name: str
